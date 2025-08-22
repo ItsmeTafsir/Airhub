@@ -9,6 +9,9 @@ import AllHotels from "../pages/AllHotels";
 import HotelDetails from "../components/HotelDetails";
 import SearchPage from "../pages/SearchPage";
 import AllAds from "../pages/AllAds";
+import BookingPage from "../pages/BookingPage";
+import PaymentPage from "../pages/PaymentPage";
+import AllBookings from "../pages/AllBookings";
 
 
 
@@ -39,6 +42,14 @@ const router  = createBrowserRouter([
                 element : <SearchPage/>
             },
             {
+                path:"bookings",
+                element : <BookingPage/>
+            },
+            {
+                path:"payment",
+                element : <PaymentPage/>
+            },
+            {
                 path: "admin-panel",
                 element: <Adminpanel/>,
                 children:[
@@ -53,6 +64,10 @@ const router  = createBrowserRouter([
                     {
                         path: "all-ads",
                         element: <AllAds/>
+                    },
+                    {
+                        path: "all-bookings",
+                        element: <AllBookings/>
                     },
                 ]
             },

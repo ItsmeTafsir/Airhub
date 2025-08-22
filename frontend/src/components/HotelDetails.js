@@ -15,6 +15,7 @@ import {
 import ReviewAndRatings from "./ReviewAndRatings";
 import MapDisplay from "./MapDisplay";
 import { useSelector } from "react-redux";
+import BookingPopUp from "./BookingPopUp";
 
 const HotelDetails = () => {
   const user = useSelector((state) => state?.user?.user);
@@ -29,6 +30,11 @@ const HotelDetails = () => {
 
   // reviews state for rating calculation
   const [reviews, setReviews] = useState([]);
+
+  const [showBooking, setShowBooking] = useState(false);
+
+  // when Book Now is clicked
+  const handleBookNow = () => setShowBooking(true);
 
   const formatDate = (dateString) => {
     if (!dateString) return "";
@@ -196,12 +202,13 @@ const HotelDetails = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
 
-            {hotel.available && (
-              <div className="absolute top-6 right-6">
-                <div className="bg-green-500 text-white px-4 py-2 rounded-full flex items-center space-x-2 shadow-lg">
-                  <CheckCircle size={16} />
-                  <span className="text-sm font-medium">Available</span>
-                </div>
+            {hotel.status !== "active" || !hotel.available ? (
+              <div className="absolute top-3 right-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+                Not Available
+              </div>
+            ) : (
+              <div className="absolute top-3 right-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+                Available
               </div>
             )}
 
@@ -357,14 +364,39 @@ const HotelDetails = () => {
               </div>
             </div>
 
-            <div className="bg-white rounded-2xl shadow-lg p-8">
-              <button className="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
-                Book Now
-              </button>
-              <p className="text-center text-green-600 text-sm mt-4">
-                Free cancellation • Best price guarantee
-              </p>
-            </div>
+            {hotel.status === "active" && hotel.available && (
+              <div className="bg-white rounded-2xl shadow-lg p-8">
+                <button
+                  onClick={handleBookNow}
+                  className="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl"
+                >
+                  Book Now
+                </button>
+                <p className="text-center text-green-600 text-sm mt-4">
+                  Free cancellation • Best price guarantee
+                </p>
+
+                {showBooking && (
+                  <BookingPopUp
+                    hotel={{
+                      hotelId: hotel._id,
+                      hotelName: hotel.name,
+                      roomType: hotel.roomType,
+                      pricePerNight: hotel.pricePerNight,
+                      availabilityFrom: hotel.availabilityFrom,
+                      availabilityTo: hotel.availabilityTo,
+                      maxGuests: hotel.maxGuests,
+                    }}
+                    user={{
+                      userId: user?._id,
+                      userName: user?.name || "",
+                      email: user?.email || "",
+                    }}
+                    onClose={() => setShowBooking(false)}
+                  />
+                )}
+              </div>
+            )}
           </div>
         </div>
         {/* Location Map Section */}

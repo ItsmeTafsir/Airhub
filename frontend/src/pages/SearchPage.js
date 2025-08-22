@@ -103,7 +103,7 @@ const SearchPage = () => {
     // Rating filter
     if (filters.rating > 0) {
       filtered = filtered.filter(
-        (hotel) => (hotel.rating || 0) >= filters.rating
+        (hotel) => (hotel.ratingAverage || 0) >= filters.rating
       );
     }
 
@@ -122,7 +122,9 @@ const SearchPage = () => {
 
     // Availability filter
     if (filters.availability === "available") {
-      filtered = filtered.filter((hotel) => hotel.available);
+      filtered = filtered.filter(
+        (hotel) => hotel.available && hotel.status === "active"
+      );
     }
 
     // Sort results
@@ -138,8 +140,11 @@ const SearchPage = () => {
         );
         break;
       case "rating":
-        filtered.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+        filtered.sort(
+          (a, b) => (b.ratingAverage || 0) - (a.ratingAverage || 0)
+        );
         break;
+
       case "name":
         filtered.sort((a, b) => (a.name || "").localeCompare(b.name || ""));
         break;
@@ -209,7 +214,11 @@ const SearchPage = () => {
             <span className="text-gray-500">No image available</span>
           </div>
         )}
-        {hotel.available && (
+        {hotel.status !== "active" || !hotel.available ? (
+          <div className="absolute top-3 right-3 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+            Not Available
+          </div>
+        ) : (
           <div className="absolute top-3 right-3 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-medium">
             Available
           </div>
@@ -237,7 +246,8 @@ const SearchPage = () => {
         </div>
 
         <div className="flex items-center justify-between mb-3">
-          {renderStars(hotel.rating)}
+          {renderStars(hotel.ratingAverage)}
+
           <span className="text-sm text-gray-500">
             {hotel.reviewCount || 0} reviews
           </span>

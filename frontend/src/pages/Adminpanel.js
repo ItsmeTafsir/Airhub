@@ -57,6 +57,12 @@ const Adminpanel = () => {
           >
             All Ads
           </Link>
+          <Link
+            to={"all-bookings"}
+            className="px-5 py-3 rounded-lg text-green-800 font-semibold hover:bg-green-100 hover:text-green-900 transition shadow-sm"
+          >
+            All Bookings
+          </Link>
         </nav>
 
         <footer className="p-4 text-center text-green-600 text-xs border-t border-green-200">

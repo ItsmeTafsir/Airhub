@@ -14,15 +14,15 @@ import ProfileDisplay from "./ProfileDisplay";
 
 const Header = () => {
   const user = useSelector((state) => state?.user?.user);
-  
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const location = useLocation();
-  
+
   // Get search query from URL
   const URLSearch = new URLSearchParams(location?.search);
   const searchQuery = URLSearch.get("q") || "";
-  
+
   // State management
   const [search, setSearch] = useState(searchQuery);
   const [menuDisplay, setMenuDisplay] = useState(false);
@@ -114,7 +114,7 @@ const Header = () => {
     if (search.trim()) {
       navigate(`/search?q=${encodeURIComponent(search.trim())}`);
     } else {
-      navigate('/search');
+      navigate("/search");
     }
     setMobileSearchOpen(false);
   };
@@ -300,6 +300,7 @@ const Header = () => {
                             Admin Panel
                           </Link>
                         )}
+
                         <button
                           onClick={() => {
                             setProfileDisplay(true);
@@ -312,7 +313,23 @@ const Header = () => {
                           </div>
                           Profile Settings
                         </button>
+
+                        {/* New My Bookings Link */}
+                        <Link
+                          to="/bookings"
+                          className="flex items-center gap-3 px-4 py-3 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-700 transition-colors"
+                          onClick={() => setMenuDisplay(false)}
+                        >
+                          <div className="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <span className="text-purple-600 text-xs font-bold">
+                              B
+                            </span>
+                          </div>
+                          My Bookings
+                        </Link>
+
                         <div className="my-2 border-t border-gray-100" />
+
                         <button
                           onClick={() => {
                             setMenuDisplay(false);
@@ -338,7 +355,7 @@ const Header = () => {
                     Log In
                   </Link>
                   <Link
-                    to="/signup"
+                    to={"/sign-up"}
                     className="px-4 py-2 rounded-xl border-2 border-emerald-200 text-emerald-700 text-sm font-medium hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-200"
                   >
                     Sign Up

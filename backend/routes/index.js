@@ -25,6 +25,14 @@ const getReviewsByHotel = require('../controller/reviews/getReviewsByHotel')
 const createReview = require('../controller/reviews/createReview')
 const updateReview = require('../controller/reviews/updateReview')
 const deleteReview = require('../controller/reviews/deleteReview')
+const createPayment = require('../controller/payments/createPayment')
+const getAllPayments = require('../controller/payments/getAllPayments')
+const getUserPayments = require('../controller/payments/getUserPayments')
+const createBooking = require('../controller/bookings/createBooking')
+const getAllBookings = require('../controller/bookings/getAllBookings')
+const getUserBookings = require('../controller/bookings/getUserBookings')
+const updateBookingStatus = require('../controller/bookings/updateBookingStatus')
+const autoCompleteBookings = require('../controller/bookings/autoCompleteBookings')
 
 
 
@@ -63,6 +71,17 @@ router.put("/updatereview", authToken, updateReview);
 router.delete("/deletereview", authToken, deleteReview);  
 
 
+// Payments
+router.post("/createpaymet", authToken, createPayment); // user must be logged in to pay
+router.post("/allpayments", authToken, getAllPayments); // maybe admin only
+router.post("/userpayments", authToken, getUserPayments); // user-specific payments
+
+// Bookings
+router.post("/createbooking", authToken, createBooking); // user must be logged in to book
+router.post("/allbookings", authToken, getAllBookings); // maybe admin only
+router.post("/userbookings", authToken, getUserBookings); // user-specific bookings
+router.post("/updatebookingstatus", authToken, updateBookingStatus); // admin or hotel staff
+router.post("/autobookings", authToken, autoCompleteBookings); // user-specific autocomplete
 
 
 module.exports = router

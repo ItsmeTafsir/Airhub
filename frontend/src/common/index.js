@@ -87,6 +87,41 @@ const SummaryApi = {
     url: `${backendDomin}/api/deletereview`,
     method: "delete",
   },
+    // Payments
+  createPayment: {
+    url: `${backendDomin}/api/createpaymet`,
+    method: "post",
+  },
+  getAllPayments: {
+    url: `${backendDomin}/api/allpayments`,
+    method: "post",
+  },
+  getUserPayments: {
+    url: `${backendDomin}/api/userpayments`,
+    method: "post",
+  },
+
+  // Bookings
+  createBooking: {
+    url: `${backendDomin}/api/createbooking`,
+    method: "post",
+  },
+  getAllBookings: {
+    url: `${backendDomin}/api/allbookings`,
+    method: "post",
+  },
+  getUserBookings: {
+    url: `${backendDomin}/api/userbookings`,
+    method: "post",
+  },
+  updateBookingStatus: {
+    url: `${backendDomin}/api/updatebookingstatus`,
+    method: "post",
+  },
+  autoCompleteBookings: {
+    url: `${backendDomin}/api/autobookings`,
+    method: "post",
+  },
 };
 
 export default SummaryApi;
